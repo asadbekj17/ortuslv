@@ -1,0 +1,54 @@
+sessionStorage.clear();
+  window.location.href = 'index.html';
+}
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));
+  document.querySelector('[data-show="'+id+'"]').classList.add('active');
+}
+function updatePhoto(event){
+  const file = event.target.files[0];
+  if(file){
+    const reader = new FileReader();
+    reader.onload = e=>{
+      document.getElementById('student-photo').src = e.target.result;
+      localStorage.setItem('ortus_photo', e.target.result);
+    };
+    reader.readAsDataURL(file);
+  }
+}
+function loadPhoto(){
+  const saved = localStorage.getItem('ortus_photo');
+  if(saved){
+    document.getElementById('student-photo').src = saved;
+  } else {
+    document.getElementById('student-photo').src = 'https://via.placeholder.com/160x200?text=No+Photo';
+  }
+}
+</script>
+
+<style>
+:root{
+  --bg: #f3faf3;
+  --card: #ffffff;
+  --accent: #1f9d3a;
+  --accent-2: #0b7a2b;
+  --muted: #556062;
+}
+body{margin:0;background:var(--bg);color:#082018;font-family:Inter,Arial,sans-serif;}
+.header{background:linear-gradient(90deg,var(--accent-2),var(--accent));color:white;padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+.btn{background:var(--accent);color:white;padding:8px 12px;border-radius:8px;text-decoration:none;border:none;cursor:pointer}
+.card{background:var(--card);border-radius:10px;padding:14px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--accent-2);background:#f6fff6;border:1px solid #e6f6e6}
+.nav a.active{background:var(--accent);color:white}
+.table{width:100%;border-collapse:collapse;margin-top:8px}
+.table th,.table td{padding:8px 10px;border-bottom:1px solid #eef3ef;text-align:left}
+.photo-frame{width:160px;height:250px;border:2px solid var(--accent-2);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;position:relative;gap:5px}
+.photo-frame img{width:100%;height:200px;object-fit:cover;border-bottom:1px solid #ccc}
+.photo-frame input{margin-top:4px;font-size:12px}
+</style>
+
+</body>
+</html>
